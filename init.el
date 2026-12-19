@@ -546,7 +546,8 @@ https://github.com/jaypei/emacs-neotree/pull/110"
         :host "api.deepseek.com"
         :endpoint "/chat/completions"
         :stream t
-        :key "REDACTED-API-KEY"             ;can be a function that returns the key
+        :key (lambda ()                                        ;read from ~/.authinfo.gpg via auth-source
+               (auth-source-pick-first-password :host "api.deepseek.com"))
         :models '(deepseek-chat deepseek-coder)))
 ;; set gptel end
 
