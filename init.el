@@ -28,6 +28,17 @@
  '(scroll-bar-mode nil)
  '(tool-bar-mode nil)
  '(warning-suppress-log-types '((lsp-mode))))
+
+;; Install every package in `package-selected-packages' that is missing.
+;; On a fresh machine this is the only step needed to restore the setup.
+(unless package-archive-contents
+  (package-refresh-contents))
+(dolist (pkg package-selected-packages)
+  (unless (package-installed-p pkg)
+    (condition-case err
+        (package-install pkg)
+      (error (message "Failed to install %s: %s" pkg err)))))
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
