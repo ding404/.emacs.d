@@ -230,8 +230,6 @@ https://github.com/jaypei/emacs-neotree/pull/110"
   :config
   (projectile-mode))
 
-(use-package browse-kill-ring)
-
 (global-flycheck-mode)
 (use-package yasnippet
   :config
