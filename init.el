@@ -1,4 +1,6 @@
+;;; -*- lexical-binding: t -*-
 ;;; package --- Summary
+(setq warning-minimum-level :error)
 
 (setq warning-minimum-level :emergency)
 ;; set package list url
@@ -6,7 +8,6 @@
   (require 'package)
   (add-to-list 'package-archives '("gnu" . "http://mirrors.tuna.tsinghua.edu.cn/elpa/gnu/") t)
   (add-to-list 'package-archives '("melpa" . "http://mirrors.tuna.tsinghua.edu.cn/elpa/melpa/") t)
-  (add-to-list 'package-archives '("org" . "http://mirrors.tuna.tsinghua.edu.cn/elpa/org/") t)
   (add-to-list 'package-archives '("nongnu" . "https://mirrors.tuna.tsinghua.edu.cn/elpa/nongnu/") t)
   (package-initialize))
 
@@ -20,7 +21,7 @@
  '(ediff-window-setup-function 'ediff-setup-windows-plain)
  '(menu-bar-mode nil)
  '(package-selected-packages
-   '(gptel markdown-mode dap-mode auto-complete-auctex auctex lsp-java pyim-basedict pyim lua-mode rustic cargo rust-mode org-plus-contrib eglot yasnippet-snippets treemacs-evil treemacs-icons-dired treemacs-magit treemacs-projectile treemacs lsp-treemacs yasnippet lsp-ui lsp-mode f clang-format importmagic json-mode tide js2-refactor js2-mode web-mode ein aggressive-indent ivy-hydra imenu-list smex bing-dict p4 elpy psvn monky bash-completion magit browse-kill-ring+ counsel-projectile projectile expand-region multiple-cursors ace-window back-button ace-jump-mode highlight-symbol highlight-parentheses rainbow-delimiters indent-guide smartparens undo-tree all-the-icons-ivy flycheck fancy-battery spaceline all-the-icons neotree company-quickhelp which-key company counsel async swiper paradox material-theme))
+   '(gptel markdown-mode dap-mode auto-complete-auctex auctex lsp-java pyim-basedict pyim lua-mode rustic cargo rust-mode eglot yasnippet-snippets treemacs-evil treemacs-icons-dired treemacs-magit treemacs-projectile treemacs lsp-treemacs yasnippet lsp-ui lsp-mode f clang-format importmagic json-mode tide js2-refactor js2-mode web-mode ein aggressive-indent ivy-hydra imenu-list smex bing-dict p4 elpy monky bash-completion magit counsel-projectile projectile expand-region multiple-cursors ace-window back-button ace-jump-mode highlight-symbol highlight-parentheses rainbow-delimiters indent-guide smartparens undo-tree all-the-icons-ivy flycheck fancy-battery spaceline all-the-icons neotree company-quickhelp which-key company counsel async swiper paradox material-theme))
  '(paradox-github-token t)
  '(pyim-dicts
    '((:name "pyim-tsinghua-dict" :file "~/.emacs.d/pyim/pyim-tsinghua-dict.pyim")))
@@ -45,38 +46,6 @@
   (when (member "DejaVu Sans Mono" (font-family-list))
     (set-frame-font "DejaVu Sans Mono" t t))))
 ;; set font for emoji
-(set-fontset-font
- t
- '(#x1f300 . #x1fad0)
- (cond
-  ((member "Noto Color Emoji" (font-family-list)) "Noto Color Emoji")
-  ((member "Noto Emoji" (font-family-list)) "Noto Emoji")
-  ((member "Segoe UI Emoji" (font-family-list)) "Segoe UI Emoji")
-  ((member "Symbola" (font-family-list)) "Symbola")
-  ((member "Apple Color Emoji" (font-family-list)) "Apple Color Emoji"))
- ;; Apple Color Emoji should be before Symbola, but Richard Stallman disabled it.
- ;; GNU Emacs Removes Color Emoji Support on the Mac
- ;; http://ergoemacs.org/misc/emacs_macos_emoji.html
- ;;
- )
-;; set font for chinese characters
-(set-fontset-font
- t
- '(#x4e00 . #x9fff)
- (cond
-  ((string-equal system-type "windows-nt")
-   (cond
-    ((member "Microsoft YaHei" (font-family-list)) "Microsoft YaHei")
-    ((member "Microsoft JhengHei" (font-family-list)) "Microsoft JhengHei")
-    ((member "SimHei" (font-family-list)) "SimHei")))
-  ((string-equal system-type "darwin")
-   (cond
-    ((member "Hei" (font-family-list)) "Hei")
-    ((member "Heiti SC" (font-family-list)) "Heiti SC")
-    ((member "Heiti TC" (font-family-list)) "Heiti TC")))
-  ((string-equal system-type "gnu/linux")
-   (cond
-    ((member "WenQuanYi Micro Hei" (font-family-list)) "WenQuanYi Micro Hei")))))
 
 (add-to-list 'load-path "~/.emacs.d/site-lisp")
 
@@ -85,7 +54,7 @@
 
 ;; set paradox
 (require 'paradox)
-(paradox-enable)
+(let ((inhibit-message t)) (paradox-enable))
 
 ;; set which-key
 (require 'which-key)
@@ -251,7 +220,6 @@ https://github.com/jaypei/emacs-neotree/pull/110"
   (projectile-mode))
 
 (use-package browse-kill-ring)
-(use-package browse-kill-ring+)
 
 (global-flycheck-mode)
 (use-package yasnippet
@@ -272,7 +240,6 @@ https://github.com/jaypei/emacs-neotree/pull/110"
   (setq monky-process-type 'cmdserver))
 
 ;; set psvn
-(use-package psvn)
 
 ;; set p4
 (use-package p4)
@@ -292,11 +259,11 @@ https://github.com/jaypei/emacs-neotree/pull/110"
   :ensure t
   :init
   (elpy-enable)
-  (setq elpy-rpc-virtualenv-path "~/miniconda3/envs/py3"))
+  (setq elpy-rpc-virtualenv-path "~/Dev/DevTools/py_env/py3"))
 
 ;; set pyvenv
 (require 'pyvenv)
-(pyvenv-activate "~/miniconda3/envs/py3")
+(pyvenv-activate "~/Dev/DevTools/py_env/py3")
 
 ;; set importmagic
 (add-hook 'python-mode-hook 'importmagic-mode)
@@ -309,7 +276,6 @@ https://github.com/jaypei/emacs-neotree/pull/110"
   (setq bing-dict-show-thesaurus 'both))
 
 (setq tramp-default-method "sshx")
-(setenv "ANDROID_NDK_ROOT" "/Nuance/Dev/DevTools/android/ndk-bundle")
 
 ;; set ipython and EIN(emacs ipython notebook)
 (setq python-shell-interpreter "ipython"
@@ -366,12 +332,13 @@ https://github.com/jaypei/emacs-neotree/pull/110"
 ;; (flycheck-add-next-checker 'javascript-eslint 'javascript-tide 'append)
 
 ;; set eshell env
+(add-to-list 'exec-path "/opt/homebrew/bin")
 (setenv "PATH"
         (concat
+         "/opt/homebrew/bin:"
          (getenv "ANDROID_NDK_ROOT") "/bin" ":"
          (getenv "PATH") ; inherited from OS
-  )
-)
+         ))
 
 ;; add org-agenda key bind
 (add-hook 'org-mode-hook
@@ -490,7 +457,6 @@ https://github.com/jaypei/emacs-neotree/pull/110"
             (setq c-indent-level 4)
             (setq c-default-style "linux")))
 
-(require 'ox-taskjuggler)
 
 ;; set rust IDE
 (require 'rust-mode)
