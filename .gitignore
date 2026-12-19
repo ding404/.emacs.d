@@ -3,6 +3,7 @@ var/
 auto-save-list/
 elpa/*.txt
 *.pyc
+*.elc
 elpa/archives/
 recentf
 eshell/
