@@ -21,7 +21,7 @@
  '(ediff-window-setup-function 'ediff-setup-windows-plain)
  '(menu-bar-mode nil)
  '(package-selected-packages
-   '(gptel markdown-mode dap-mode auto-complete-auctex auctex lsp-java pyim-basedict pyim lua-mode rustic cargo rust-mode eglot yasnippet-snippets treemacs-evil treemacs-icons-dired treemacs-magit treemacs-projectile treemacs lsp-treemacs yasnippet lsp-ui lsp-mode f clang-format importmagic json-mode tide js2-refactor js2-mode web-mode ein aggressive-indent ivy-hydra imenu-list smex bing-dict p4 elpy monky bash-completion magit counsel-projectile projectile expand-region multiple-cursors ace-window back-button ace-jump-mode highlight-symbol highlight-parentheses rainbow-delimiters indent-guide smartparens undo-tree all-the-icons-ivy flycheck fancy-battery spaceline all-the-icons neotree company-quickhelp which-key company counsel async swiper paradox material-theme))
+   '(agent-shell gptel markdown-mode dap-mode auto-complete-auctex auctex lsp-java pyim-basedict pyim lua-mode rustic cargo rust-mode eglot yasnippet-snippets treemacs-evil treemacs-icons-dired treemacs-magit treemacs-projectile treemacs lsp-treemacs yasnippet lsp-ui lsp-mode f clang-format importmagic json-mode tide js2-refactor js2-mode web-mode ein aggressive-indent ivy-hydra imenu-list smex bing-dict p4 elpy monky bash-completion magit counsel-projectile projectile expand-region multiple-cursors ace-window back-button ace-jump-mode highlight-symbol highlight-parentheses rainbow-delimiters indent-guide smartparens undo-tree all-the-icons-ivy flycheck fancy-battery spaceline all-the-icons neotree company-quickhelp which-key company counsel async swiper paradox material-theme))
  '(paradox-github-token t)
  '(pyim-dicts
    '((:name "pyim-tsinghua-dict" :file "~/.emacs.d/pyim/pyim-tsinghua-dict.pyim")))
@@ -333,8 +333,10 @@ https://github.com/jaypei/emacs-neotree/pull/110"
 
 ;; set eshell env
 (add-to-list 'exec-path "/opt/homebrew/bin")
+(add-to-list 'exec-path (expand-file-name "~/.local/bin"))
 (setenv "PATH"
         (concat
+         (expand-file-name "~/.local/bin") ":"
          "/opt/homebrew/bin:"
          (getenv "ANDROID_NDK_ROOT") "/bin" ":"
          (getenv "PATH") ; inherited from OS
@@ -547,3 +549,14 @@ https://github.com/jaypei/emacs-neotree/pull/110"
         :key "REDACTED-API-KEY"             ;can be a function that returns the key
         :models '(deepseek-chat deepseek-coder)))
 ;; set gptel end
+
+;; set agent-shell start
+(use-package agent-shell
+  :ensure t
+  :config
+  ;; Antigravity CLI ("agy acp") is already installed under ~/.local/bin
+  (setq agent-shell-preferred-agent-config '(preselect . antigravity))
+  ;; Reuse the standalone codex CLI under ~/.local/bin for codex-acp
+  (setq agent-shell-openai-codex-environment
+        (list (concat "CODEX_PATH=" (expand-file-name "~/.local/bin/codex")))))
+;; set agent-shell end
